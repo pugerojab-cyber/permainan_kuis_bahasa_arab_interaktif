@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permainan Kuis Bahasa Arab Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #071917;
+      --bg-mid: #0d2b26;
+      --card-bg: #ffffff;
+      --card-soft: #f4f8f6;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 20px 50px rgba(3, 18, 15, 0.28);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(20, 184, 166, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.18), transparent 45%),
+        linear-gradient(155deg, var(--bg-dark) 0%, var(--bg-mid) 52%, #071a18 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .arabic-text {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.85;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(120deg, #092521 0%, #0f4c45 60%, #115e59 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: #fde68a;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #ccfbf1;
+      opacity: 0.9;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      padding: 26px 24px 30px;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+
+    /* Start Screen */
+    .hero-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-arabic {
+      font-size: 34px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cat-card {
+      text-align: left;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    .cat-card.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.14);
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-icon {
+      font-size: 22px;
+    }
+
+    .cat-arab-tag {
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .cat-info {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .cat-best {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-light);
+      padding: 4px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .rules-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--card-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .rules-bar strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    /* HUD & Progress */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill.score {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: var(--primary-dark);
+    }
+
+    .pill.streak {
+      background: var(--gold-light);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .hearts {
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #0f766e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Question Card */
+    .question-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .q-prompt {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .q-arabic-display {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin: 10px auto 6px;
+      display: inline-block;
+      min-width: 220px;
+    }
+
+    .q-translit {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .opt-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .opt-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .opt-label.arabic-opt {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: right;
+      direction: rtl;
+      line-height: 1.65;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-head {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .feedback-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-soft);
+    }
+
+    .btn-next {
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Result Screen */
+    .result-banner {
+      text-align: center;
+      background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 20px;
+    }
+
+    .predikat-arab {
+      font-family: 'Amiri', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .predikat-id {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .review-list {
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 20px;
+      background: #fafafa;
+    }
+
+    .review-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .review-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .category-grid,
+      .options-grid,
+      .rules-bar,
+      .stats-row,
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .q-arabic-display {
+        font-size: 30px;
+        min-width: auto;
+        width: 100%;
+      }
+
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .screen {
+        padding: 20px 16px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">ض</div>
+        <div>
+          <div class="brand-title">Lughati Game • Kuis Bahasa Arab</div>
+          <div class="brand-sub">Belajar Mufradat, Muhadatsah &amp; Qawaid</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Suara Aktif">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Suara</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box">
+        <div class="hero-arabic arabic-text">أَهْلًا وَسَهْلًا بِكُمْ</div>
+        <h1 class="hero-title">Uji Kemampuan Bahasa Arabmu</h1>
+        <p class="hero-desc">
+          Pilih kategori materi di bawah ini, jawab pertanyaan dengan tepat untuk menjaga <strong>streak</strong>, dan raih predikat <strong>Mumtaz</strong>!
+        </p>
+      </div>
+
+      <div class="section-label">1. Pilih Kategori Materi</div>
+      <div class="category-grid" id="categoryGrid">
+        <button type="button" class="cat-card selected" data-cat="mufradat">
+          <div>
+            <div class="cat-top">
+              <span class="cat-icon">📚</span>
+              <span class="cat-arab-tag">مُفْرَدَات</span>
+            </div>
+            <div class="cat-name" style="margin-top:10px;">Mufradat</div>
+            <div class="cat-info">Kosakata sehari-hari, benda sekitar, waktu, dan aktivitas.</div>
+          </div>
+          <span class="cat-best" id="best-mufradat">Skor Tertinggi: 0</span>
+        </button>
+
+        <button type="button" class="cat-card" data-cat="muhadatsah">
+          <div>
+            <div class="cat-top">
+              <span class="cat-icon">💬</span>
+              <span class="cat-arab-tag">مُحَادَثَة</span>
+            </div>
+            <div class="cat-name" style="margin-top:10px;">Muhadatsah</div>
+            <div class="cat-info">Ungkapan sapaan, perkenalan, terima kasih, dan percakapan harian.</div>
+          </div>
+          <span class="cat-best" id="best-muhadatsah">Skor Tertinggi: 0</span>
+        </button>
+
+        <button type="button" class="cat-card" data-cat="qawaid">
+          <div>
+            <div class="cat-top">
+              <span class="cat-icon">🧩</span>
+              <span class="cat-arab-tag">قَوَاعِد</span>
+            </div>
+            <div class="cat-name" style="margin-top:10px;">Qawaid Dasar</div>
+            <div class="cat-info">Isim isyarah (هذا/هذه), dhamir, dan pengenalan jenis kata.</div>
+          </div>
+          <span class="cat-best" id="best-qawaid">Skor Tertinggi: 0</span>
+        </button>
+      </div>
+
+      <div class="rules-bar">
+        <div><strong>❤️ 3 Nyawa</strong>Salah jawab mengurangi 1 nyawa</div>
+        <div><strong>🔥 Bonus Streak</strong>Jawab beruntun menambah poin</div>
+        <div><strong>🎯 7 Soal / Ronde</strong>Soal diacak tiap permainan</div>
+      </div>
+
+      <button type="button" class="btn-primary" id="startGameBtn">Mulai Bermain Sekarang</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="screen">
+      <div class="hud">
+        <div class="hud-group">
+          <span class="pill score">🏆 Skor: <span id="scoreVal">0</span></span>
+          <span class="pill streak">🔥 Streak: <span id="streakVal">0</span></span>
+        </div>
+        <div class="hud-group">
+          <span class="pill" id="qCounterPill">Soal 1/7</span>
+          <span class="hearts" id="heartsDisplay" aria-label="Nyawa">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-meta">
+          <span id="qCategoryBadge">MUFRADAT</span>
+          <span id="qTypeBadge">Terjemahan</span>
+        </div>
+        <div class="q-prompt" id="qPrompt">Pertanyaan akan muncul di sini</div>
+        <div class="q-arabic-display arabic-text" id="qArabic">كِتَابٌ</div>
+        <div class="q-translit" id="qTranslit"></div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-head" id="feedbackHead"></div>
+        <div class="feedback-text" id="feedbackText"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button type="button" class="btn-secondary" id="quitBtn">Kembali ke Menu</button>
+        <button type="button" class="btn-next" id="nextBtn" disabled>Soal Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="result-banner">
+        <div class="predikat-arab arabic-text" id="predikatArab">مُمْتَازٌ</div>
+        <div class="predikat-id" id="predikatId">Mumtaz (Sangat Memuaskan)</div>
+        <p class="hero-desc" id="resultSummaryText">Kerja bagus! Kamu telah menyelesaikan permainan kuis.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="finalScore">0</div>
+          <div class="stat-lbl">Total Skor</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="finalCorrect">0/0</div>
+          <div class="stat-lbl">Jawaban Benar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="finalStreak">0</div>
+          <div class="stat-lbl">Streak Tertinggi</div>
+        </div>
+      </div>
+
+      <div class="section-label">Ringkasan Jawaban</div>
+      <div class="review-list" id="reviewList"></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn-secondary" id="backHomeBtn">Pilih Kategori Lain</button>
+        <button type="button" class="btn-primary" id="playAgainBtn">Main Lagi</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTION_BANK = {
+      mufradat: [
+        {
+          type: "Arti Kosakata",
+          prompt: "Apa arti dari kosakata bahasa Arab berikut?",
+          arabic: "مَكْتَبَةٌ",
+          translit: "Maktabatun",
+          options: ["Perpustakaan", "Pasar", "Rumah sakit", "Masjid"],
+          answer: 0,
+          optArabic: false,
+          explain: "مَكْتَبَةٌ (maktabatun) berarti perpustakaan, berasal dari akar kata yang berkaitan dengan menulis/tempat buku."
+        },
+        {
+          type: "Pilih Arabnya",
+          prompt: "Manakah penulisan bahasa Arab yang tepat untuk kata 'Sekolah'?",
+          arabic: "الْمَدْرَسَةُ",
+          translit: "Cari padanan katanya",
+          options: ["مَدْرَسَةٌ", "مِصْبَاحٌ", "سَيَّارَةٌ", "حَدِيقَةٌ"],
+          answer: 0,
+          optArabic: true,
+          explain: "مَدْرَسَةٌ (madrasatun) berarti sekolah. Adapun مِصْبَاحٌ = lampu, سَيَّارَةٌ = mobil, dan حَدِيقَةٌ = taman."
+        },
+        {
+          type: "Arti Kosakata",
+          prompt: "Apa arti kosakata berikut dalam bahasa Indonesia?",
+          arabic: "قَلَمٌ",
+          translit: "Qalamun",
+          options: ["Pena / Pulpen", "Buku tulis", "Papan tulis", "Kursi"],
+          answer: 0,
+          optArabic: false,
+          explain: "قَلَمٌ (qalamun) berarti pena atau pulpen."
+        },
+        {
+          type: "Pilih Arabnya",
+          prompt: "Manakah kata yang berarti 'Air'?",
+          arabic: "الْمَاءُ",
+          translit: "Pilih jawaban yang benar",
+          options: ["مَاءٌ", "نَارٌ", "هَوَاءٌ", "تُرَابٌ"],
+          answer: 0,
+          optArabic: true,
+          explain: "مَاءٌ (ma'un) berarti air. نَارٌ = api, هَوَاءٌ = udara, dan تُرَابٌ = tanah."
+        },
+        {
+          type: "Arti Kosakata",
+          prompt: "Apa arti dari kata berikut?",
+          arabic: "طَبِيبٌ",
+          translit: "Thabibun",
+          options: ["Dokter", "Guru", "Petani", "Pedagang"],
+          answer: 0,
+          optArabic: false,
+          explain: "طَبِيبٌ (thabibun) berarti dokter (laki-laki)."
+        },
+        {
+          type: "Arti Kosakata",
+          prompt: "Apa arti dari kosakata waktu berikut?",
+          arabic: "صَبَاحٌ",
+          translit: "Shabahun",
+          options: ["Pagi", "Sore", "Malam", "Minggu"],
+          answer: 0,
+          optArabic: false,
+          explain: "صَبَاحٌ (shabahun) berarti pagi, sering dipakai pada sapaan صَبَاحُ الْخَيْرِ (selamat pagi)."
+        },
+        {
+          type: "Pilih Arabnya",
+          prompt: "Manakah kosakata yang berarti 'Pintu'?",
+          arabic: "الْبَابُ",
+          translit: "Pilih padanan yang tepat",
+          options: ["بَابٌ", "نَافِذَةٌ", "سَقْفٌ", "جِدَارٌ"],
+          answer: 0,
+          optArabic: true,
+          explain: "بَابٌ (babun) berarti pintu, sedangkan نَافِذَةٌ (nafidzatun) berarti jendela."
+        },
+        {
+          type: "Arti Kosakata",
+          prompt: "Apa arti kata berikut?",
+          arabic: "يَقْرَأُ",
+          translit: "Yaqra'u",
+          options: ["Dia (lk) sedang membaca", "Dia (lk) sedang menulis", "Dia (lk) sedang tidur", "Dia (lk) sedang makan"],
+          answer: 0,
+          optArabic: false,
+          explain: "يَقْرَأُ (yaqra'u) adalah fi'il mudhari' yang berarti dia (laki-laki) sedang/akan membaca."
+        }
+      ],
+      muhadatsah: [
+        {
+          type: "Respons Percakapan",
+          prompt: "Jika temanmu menyapa 'صَبَاحُ الْخَيْرِ', jawaban yang paling tepat adalah...",
+          arabic: "صَبَاحُ الْخَيْرِ",
+          translit: "Shabahal khair (Selamat pagi)",
+          options: ["صَبَاحُ النُّورِ", "مَسَاءُ الْخَيْرِ", "إِلَى اللِّقَاءِ", "عَفْوًا"],
+          answer: 0,
+          optArabic: true,
+          explain: "Balasan standar untuk صَبَاحُ الْخَيْرِ adalah صَبَاحُ النُّورِ (shabahan nur)."
+        },
+        {
+          type: "Arti Ungkapan",
+          prompt: "Apa arti dari ungkapan sapaan berikut?",
+          arabic: "كَيْفَ حَالُكَ؟",
+          translit: "Kaifa haluka?",
+          options: ["Bagaimana kabarmu?", "Siapa namamu?", "Dari mana asalmu?", "Jam berapa sekarang?"],
+          answer: 0,
+          optArabic: false,
+          explain: "كَيْفَ حَالُكَ؟ (kaifa haluka?) digunakan untuk menanyakan kabar kepada lawan bicara laki-laki."
+        },
+        {
+          type: "Respons Percakapan",
+          prompt: "Setelah seseorang mengucapkan 'شُكْرًا', balasan yang sopan adalah...",
+          arabic: "شُكْرًا",
+          translit: "Syukran (Terima kasih)",
+          options: ["عَفْوًا", "أَهْلًا بِكَ", "نَعَمْ", "لَا بَأْسَ"],
+          answer: 0,
+          optArabic: true,
+          explain: "Jawaban umum untuk شُكْرًا (terima kasih) adalah عَفْوًا ('afwan = sama-sama)."
+        },
+        {
+          type: "Arti Ungkapan",
+          prompt: "Apa arti dari kalimat perkenalan berikut?",
+          arabic: "اِسْمِي أَحْمَدُ",
+          translit: "Ismi Ahmadu",
+          options: ["Nama saya Ahmad", "Saya tinggal di Jakarta", "Saya seorang pelajar", "Ini teman saya"],
+          answer: 0,
+          optArabic: false,
+          explain: "اِسْمِي ... (ismi ...) berarti 'Nama saya ...'."
+        },
+        {
+          type: "Respons Percakapan",
+          prompt: "Saat berpisah, ungkapan yang berarti 'Sampai jumpa' adalah...",
+          arabic: "السَّلَامُ عَلَيْكُمْ",
+          translit: "Pilih ungkapan perpisahan",
+          options: ["إِلَى اللِّقَاءِ", "مَا اسْمُكَ؟", "تَفَضَّلْ", "بِكَمْ هٰذَا؟"],
+          answer: 0,
+          optArabic: true,
+          explain: "إِلَى اللِّقَاءِ (ilal liqa') berarti 'sampai jumpa'."
+        },
+        {
+          type: "Arti Ungkapan",
+          prompt: "Apa arti pertanyaan berikut saat berbelanja?",
+          arabic: "بِكَمْ هٰذَا؟",
+          translit: "Bikam hadza?",
+          options: ["Berapa harga ini?", "Di mana ini?", "Apa ini?", "Kapan ini?"],
+          answer: 0,
+          optArabic: false,
+          explain: "بِكَمْ هٰذَا؟ (bikam hadza?) dipakai untuk menanyakan harga suatu benda."
+        },
+        {
+          type: "Arti Ungkapan",
+          prompt: "Apa arti dari ungkapan berikut?",
+          arabic: "لَا أَفْهَمُ",
+          translit: "La afhamu",
+          options: ["Saya tidak paham", "Saya sudah mengerti", "Tolong ulangi", "Saya setuju"],
+          answer: 0,
+          optArabic: false,
+          explain: "لَا أَفْهَمُ (la afhamu) berarti 'saya tidak paham/mengerti'."
+        }
+      ],
+      qawaid: [
+        {
+          type: "Isim Isyarah",
+          prompt: "Kata tunjuk dekat untuk benda mudzakkar (laki-laki/umumnya tanpa ta marbuthah) adalah...",
+          arabic: "...... كِتَابٌ",
+          translit: "Lengkapi dengan isim isyarah yang tepat",
+          options: ["هٰذَا", "هٰذِهِ", "هِيَ", "أَنْتِ"],
+          answer: 0,
+          optArabic: true,
+          explain: "كِتَابٌ termasuk mudzakkar sehingga memakai هٰذَا (hadza = ini)."
+        },
+        {
+          type: "Isim Isyarah",
+          prompt: "Kata tunjuk dekat untuk kata muannats berakhiran ta marbuthah seperti مَدْرَسَةٌ adalah...",
+          arabic: "...... مَدْرَسَةٌ",
+          translit: "Lengkapi bagian yang kosong",
+          options: ["هٰذِهِ", "هٰذَا", "هُوَ", "أَنْتَ"],
+          answer: 0,
+          optArabic: true,
+          explain: "مَدْرَسَةٌ berakhiran ة (ta marbuthah) sehingga memakai هٰذِهِ (hadzihi = ini)."
+        },
+        {
+          type: "Pembagian Kata",
+          prompt: "Dalam tata bahasa Arab (Nahwu), kata benda atau nama orang/tempat disebut...",
+          arabic: "اِسْمٌ • فِعْلٌ • حَرْفٌ",
+          translit: "Tiga jenis kata dalam bahasa Arab",
+          options: ["Isim", "Fi'il", "Harf", "Mubtada"],
+          answer: 0,
+          optArabic: false,
+          explain: "Kata terbagi menjadi tiga: Isim (kata benda/sifat/nama), Fi'il (kata kerja), dan Harf (kata hubung/depan)."
+        },
+        {
+          type: "Dhamir Munfashil",
+          prompt: "Apa arti kata ganti (dhamir) berikut?",
+          arabic: "هُوَ",
+          translit: "Huwa",
+          options: ["Dia (1 orang laki-laki)", "Dia (1 orang perempuan)", "Mereka (laki-laki)", "Saya"],
+          answer: 0,
+          optArabic: false,
+          explain: "هُوَ (huwa) adalah dhamir munfashil untuk orang ketiga tunggal laki-laki (dia)."
+        },
+        {
+          type: "Dhamir Munfashil",
+          prompt: "Dhamir yang berarti 'Dia (1 orang perempuan)' adalah...",
+          arabic: "...... طَالِبَةٌ",
+          translit: "Pilih dhamir yang sesuai",
+          options: ["هِيَ", "هُوَ", "أَنْتَ", "نَحْنُ"],
+          answer: 0,
+          optArabic: true,
+          explain: "هِيَ (hiya) berarti dia (perempuan) dan cocok untuk طَالِبَةٌ (siswi)."
+        },
+        {
+          type: "Dhamir Munfashil",
+          prompt: "Apa arti dari dhamir berikut?",
+          arabic: "نَحْنُ",
+          translit: "Nahnu",
+          options: ["Kami / Kita", "Kamu (laki-laki)", "Kamu (perempuan)", "Mereka"],
+          answer: 0,
+          optArabic: false,
+          explain: "نَحْنُ (nahnu) berarti kami atau kita."
+        },
+        {
+          type: "Kaidah Dasar",
+          prompt: "Tanda umum kata benda muannats (perempuan) pada akhir kata isim mufrad adalah...",
+          arabic: "ة (تَاءٌ مَرْبُوطَةٌ)",
+          translit: "Ta marbuthah",
+          options: ["Ta marbuthah (ة)", "Alif lam (ال)", "Tanwin kasrah", "Huruf ya"],
+          answer: 0,
+          optArabic: false,
+          explain: "Banyak isim mufrad muannats ditandai dengan ta marbuthah (ة) di akhir kata, seperti فَاطِمَةُ dan سَبُّورَةٌ."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "lughati_quiz_best_scores_v1";
+
+    const state = {
+      category: "mufradat",
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      lives: 3,
+      correctCount: 0,
+      answered: false,
+      soundEnabled: true,
+      review: [],
+      bestScores: loadBestScores()
+    };
+
+    // Web Audio API sound effects (no external files required)
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.33);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.24);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        } else if (type === "finish") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.12);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        }
+      } catch (_) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function loadBestScores() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { mufradat: 0, muhadatsah: 0, qawaid: 0 };
+    }
+
+    function saveBestScores() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bestScores));
+      } catch (_) {}
+    }
+
+    function updateBestScoreUI() {
+      ["mufradat", "muhadatsah", "qawaid"].forEach((cat) => {
+        const el = document.getElementById(`best-${cat}`);
+        if (el) el.textContent = `Skor Tertinggi: ${state.bestScores[cat] || 0}`;
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRoundQuestions(cat) {
+      const pool = QUESTION_BANK[cat] || QUESTION_BANK.mufradat;
+      const picked = shuffleArray(pool).slice(0, Math.min(7, pool.length));
+      return picked.map((q) => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffledOpts = shuffleArray(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions: shuffledOpts,
+          correctIndex: shuffledOpts.findIndex((item) => item.isCorrect)
+        };
+      });
+    }
+
+    function showScreen(screenId) {
+      ["startScreen", "quizScreen", "resultScreen"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", id === screenId);
+      });
+    }
+
+    function startGame() {
+      state.questions = buildRoundQuestions(state.category);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.lives = 3;
+      state.correctCount = 0;
+      state.answered = false;
+      state.review = [];
+
+      showScreen("quizScreen");
+      renderQuestion();
+    }
+
+    function renderHUD() {
+      const total = state.questions.length;
+      document.getElementById("scoreVal").textContent = state.score;
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("qCounterPill").textContent = `Soal ${state.currentIndex + 1}/${total}`;
+      document.getElementById("heartsDisplay").textContent = "❤️".repeat(state.lives) + "🤍".repeat(Math.max(0, 3 - state.lives));
+
+      const pct = ((state.currentIndex) / total) * 100;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      state.answered = false;
+      renderHUD();
+
+      const q = state.questions[state.currentIndex];
+      const catNames = {
+        mufradat: "MUFRADAT",
+        muhadatsah: "MUHADATSAH",
+        qawaid: "QAWAID DASAR"
+      };
+
+      document.getElementById("qCategoryBadge").textContent = catNames[state.category] || "KUIS";
+      document.getElementById("qTypeBadge").textContent = q.type;
+      document.getElementById("qPrompt").textContent = q.prompt;
+      document.getElementById("qArabic").textContent = q.arabic;
+      document.getElementById("qTranslit").textContent = q.translit || "";
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.className = "feedback-box";
+      feedbackBox.innerHTML = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.disabled = true;
+      nextBtn.textContent = state.currentIndex === state.questions.length - 1 ? "Lihat Hasil →" : "Soal Berikutnya →";
+
+      const optionsGrid = document.getElementById("optionsGrid");
+      optionsGrid.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.dataset.index = idx;
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = letters[idx];
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "opt-label" + (q.optArabic ? " arabic-opt" : "");
+        labelSpan.textContent = opt.text;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(labelSpan);
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = selectedIdx === q.correctIndex;
+      const allBtns = document.querySelectorAll(".opt-btn");
+
+      allBtns.forEach((btn) => {
+        btn.disabled = true;
+        const idx = Number(btn.dataset.index);
+        if (idx === q.correctIndex) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      let earned = 0;
+
+      if (isCorrect) {
+        state.streak += 1;
+        state.maxStreak = Math.max(state.maxStreak, state.streak);
+        state.correctCount += 1;
+        const bonus = (state.streak - 1) * 20;
+        earned = 100 + bonus;
+        state.score += earned;
+        playTone("correct");
+
+        feedbackBox.className = "feedback-box show is-correct";
+        feedbackBox.innerHTML = `
+          <div class="feedback-head">✅ Benar! +${earned} poin${bonus > 0 ? ` (Bonus streak +${bonus})` : ""}</div>
+          <div class="feedback-text">${q.explain}</div>
+        `;
+      } else {
+        state.streak = 0;
+        state.lives = Math.max(0, state.lives - 1);
+        playTone("wrong");
+
+        const correctLabel = q.shuffledOptions[q.correctIndex].text;
+        feedbackBox.className = "feedback-box show is-wrong";
+        feedbackBox.innerHTML = `
+          <div class="feedback-head">❌ Kurang tepat — Jawaban benar: <span>${correctLabel}</span></div>
+          <div class="feedback-text">${q.explain}</div>
+        `;
+      }
+
+      state.review.push({
+        arabic: q.arabic,
+        prompt: q.prompt,
+        isCorrect,
+        chosen: q.shuffledOptions[selectedIdx].text,
+        correct: q.shuffledOptions[q.correctIndex].text,
+        explain: q.explain
+      });
+
+      renderHUD();
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function goNext() {
+      if (!state.answered) return;
+      const isLastQuestion = state.currentIndex >= state.questions.length - 1;
+      if (state.lives <= 0 || isLastQuestion) {
+        finishGame();
+      } else {
+        state.currentIndex += 1;
+        renderQuestion();
+      }
+    }
+
+    function finishGame() {
+      document.getElementById("progressFill").style.width = "100%";
+      playTone("finish");
+
+      if (state.score > (state.bestScores[state.category] || 0)) {
+        state.bestScores[state.category] = state.score;
+        saveBestScores();
+        updateBestScoreUI();
+      }
+
+      const ratio = state.questions.length > 0 ? state.correctCount / state.questions.length : 0;
+      let predArab = "جَيِّدٌ";
+      let predId = "Jayyid (Baik)";
+      let summary = "Upaya yang bagus! Terus latih kosakata dan kaidah dasar agar makin lancar.";
+
+      if (ratio >= 0.85 && state.lives > 0) {
+        predArab = "مُمْتَازٌ";
+        predId = "Mumtaz (Sangat Memuaskan)";
+        summary = "Luar biasa! Pemahamanmu sangat kuat dan akurat dalam ronde ini.";
+      } else if (ratio >= 0.6) {
+        predArab = "جَيِّدٌ جِدًّا";
+        predId = "Jayyid Jiddan (Sangat Baik)";
+        summary = "Bagus sekali! Sedikit latihan lagi untuk mencapai predikat Mumtaz.";
+      } else if (state.lives === 0) {
+        predArab = "حَاوِلْ مَرَّةً أُخْرَى";
+        predId = "Nyawa Habis — Coba Lagi";
+        summary = "Jangan menyerah! Perhatikan arti dan tanda kata sebelum memilih jawaban.";
+      }
+
+      document.getElementById("predikatArab").textContent = predArab;
+      document.getElementById("predikatId").textContent = predId;
+      document.getElementById("resultSummaryText").textContent = summary;
+      document.getElementById("finalScore").textContent = state.score;
+      document.getElementById("finalCorrect").textContent = `${state.correctCount}/${state.questions.length}`;
+      document.getElementById("finalStreak").textContent = state.maxStreak;
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      state.review.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong>${i + 1}. ${item.isCorrect ? "✅ Benar" : "❌ Salah"}</strong>
+            <span class="arabic-text" style="font-size:20px;color:#0f766e;font-weight:700;">${item.arabic}</span>
+          </div>
+          <div style="color:#334155;">Jawabanmu: <strong>${item.chosen}</strong>${!item.isCorrect ? ` • Benar: <strong>${item.correct}</strong>` : ""}</div>
+          <div style="color:#64748b;font-size:12px;margin-top:3px;">${item.explain}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      showScreen("resultScreen");
+    }
+
+    // Event listeners
+    document.querySelectorAll(".cat-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".cat-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        state.category = card.dataset.cat;
+      });
+    });
+
+    document.getElementById("startGameBtn").addEventListener("click", startGame);
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("quitBtn").addEventListener("click", () => showScreen("startScreen"));
+    document.getElementById("backHomeBtn").addEventListener("click", () => showScreen("startScreen"));
+    document.getElementById("playAgainBtn").addEventListener("click", startGame);
+
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById("soundIcon").textContent = state.soundEnabled ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = state.soundEnabled ? "Suara" : "Senyap";
+      if (state.soundEnabled) playTone("correct");
+    });
+
+    // Keyboard shortcuts A, B, C, D and Enter/ArrowRight
+    document.addEventListener("keydown", (e) => {
+      const quizActive = document.getElementById("quizScreen").classList.contains("active");
+      if (!quizActive) return;
+
+      const key = e.key.toUpperCase();
+      const map = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (!state.answered && Object.prototype.hasOwnProperty.call(map, key)) {
+        const targetBtn = document.querySelector(`.opt-btn[data-index="${map[key]}"]`);
+        if (targetBtn && !targetBtn.disabled) {
+          targetBtn.click();
+        }
+      } else if (state.answered && (e.key === "Enter" || e.key === "ArrowRight")) {
+        const nextBtn = document.getElementById("nextBtn");
+        if (!nextBtn.disabled) nextBtn.click();
+      }
+    });
+
+    updateBestScoreUI();
+  </script>
+</body>
+</html>
