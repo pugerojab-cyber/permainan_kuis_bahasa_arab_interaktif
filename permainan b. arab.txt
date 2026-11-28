@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permainan Kuis Bahasa Arab Interaktif</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --surface: #fffdf9;
+      --primary: #0f5c4d;
+      --primary-dark: #093b31;
+      --accent: #d9822b;
+      --accent-soft: #fff2e2;
+      --text: #1c2421;
+      --muted: #5c6863;
+      --border: #dfd6c5;
+      --success: #18794e;
+      --success-bg: #e7f6ee;
+      --danger: #b83227;
+      --danger-bg: #fdeceb;
+      --shadow: 0 12px 28px rgba(15, 92, 77, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #e4f1ed, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge-ar {
+      display: inline-block;
+      background: #e4f1ed;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      background: #f5f0e6;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .cat-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: #f6fbf9;
+    }
+
+    .cat-ar {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .cat-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .cat-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .count-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .count-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .count-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 9px;
+      background: #ece5d8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background: #f8f5ee;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .arabic-prompt {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      direction: rtl;
+      line-height: 1.7;
+      margin: 6px 0;
+    }
+
+    .latin-prompt {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #d3c9b7;
+      background: #fff;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f4faf8;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border: 1px solid #8bd0aa;
+      color: #115737;
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      border: 1px solid #eb9f98;
+      color: #872017;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* Popup Modal Hasil Kategori */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 26, 22, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      max-width: 470px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #964e07;
+      border: 1px solid #eab782;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .score-highlight {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+
+    .modal-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge-ar">أَهْلًا وَسَهْلًا • لُغَةٌ عَرَبِيَّةٌ</span>
+      <div class="stats-bar">
+        <span class="stat-pill">Skor: <strong id="totalScore">0</strong></span>
+        <span class="stat-pill">Streak: <strong id="streakCount">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Menu Pilihan Kategori & Jumlah Soal -->
+    <section id="menuView" class="card">
+      <h1>Uji Kemampuan Bahasa Arab</h1>
+      <p class="subtitle">
+        Pilih kategori materi dan tentukan jumlah soal (15 atau 20 soal). Setelah satu kategori selesai, akan muncul popup penilaian hasil belajarmu.
+      </p>
+
+      <div class="count-selector">
+        <span style="font-weight: 700; font-size: 0.92rem; color: var(--primary-dark);">Jumlah Soal per Sesi:</span>
+        <button type="button" class="count-btn" data-count="15">15 Soal</button>
+        <button type="button" class="count-btn active" data-count="20">20 Soal</button>
+      </div>
+
+      <div class="setup-grid">
+        <button type="button" class="cat-card" onclick="startCategory('mufradat')">
+          <div class="cat-ar">مُفْرَدَاتٌ</div>
+          <div class="cat-title">Mufradat (Kosakata)</div>
+          <div class="cat-desc">20 soal kosakata Arab dengan pilihan terjemahan bahasa Indonesia yang jelas.</div>
+        </button>
+
+        <button type="button" class="cat-card" onclick="startCategory('muhadatsah')">
+          <div class="cat-ar">مُحَادَثَةٌ</div>
+          <div class="cat-title">Muhadatsah (Percakapan)</div>
+          <div class="cat-desc">20 soal ungkapan sehari-hari, sapaan, perkenalan, dan respons yang tepat.</div>
+        </button>
+
+        <button type="button" class="cat-card" onclick="startCategory('qawaid')">
+          <div class="cat-ar">قَوَاعِدُ أَسَاسِيَّةٌ</div>
+          <div class="cat-title">Qawaid Dasar</div>
+          <div class="cat-desc">20 soal kaidah dasar: isim isyarah, dhamir, mubtada-khabar, dan huruf jar.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Area Bermain Kuis -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-top">
+        <span id="categoryName">Kategori</span>
+        <span id="questionCounter">Soal 1 / 20</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="question-box">
+        <div id="questionInstruction" class="question-label">Pilih terjemahan bahasa Indonesia yang tepat:</div>
+        <div id="arabicText" class="arabic-prompt">الْمَاءُ</div>
+        <div id="latinText" class="latin-prompt">al-mā'u</div>
+      </div>
+
+      <div id="optionsContainer" class="options-grid"></div>
+      <div id="feedbackBox" class="feedback-box hidden"></div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-outline" onclick="backToMenu()">Kembali ke Menu</button>
+        <button type="button" id="nextBtn" class="btn btn-primary hidden" onclick="nextQuestion()">Soal Berikutnya</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Popup Hasil & Penilaian Kategori -->
+  <div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+      <div id="gradeBadge" class="grade-pill">PREDIKAT</div>
+      <h2 id="resultTitle" style="color: var(--primary-dark);">Kategori Selesai!</h2>
+      <div id="resultScore" class="score-highlight">0 / 0 Benar</div>
+      <p id="resultDesc" class="subtitle" style="margin-bottom: 10px;"></p>
+      <div id="resultDetail" style="font-size: 0.92rem; color: var(--primary-dark); font-weight: 600;"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="restartCurrentCategory()">Ulangi Kategori Ini</button>
+        <button type="button" class="btn btn-accent" onclick="backToMenuFromModal()">Pilih Kategori Lain</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTION_BANK = {
+      mufradat: [
+        { ar: "الْمَاءُ", lat: "al-mā'u", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Air", "Api", "Angin", "Tanah"], ans: 0, note: "الْمَاءُ (al-mā'u) artinya air." },
+        { ar: "مَدْرَسَةٌ", lat: "madrasatun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Pasar", "Sekolah", "Masjid", "Rumah sakit"], ans: 1, note: "مَدْرَسَةٌ (madrasatun) artinya sekolah." },
+        { ar: "بَابٌ", lat: "bābun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Jendela", "Pintu", "Atap", "Lantai"], ans: 1, note: "بَابٌ (bābun) artinya pintu." },
+        { ar: "كِتَابٌ", lat: "kitābun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Buku", "Pena", "Penggaris", "Tas"], ans: 0, note: "كِتَابٌ (kitābun) artinya buku." },
+        { ar: "قَلَمٌ", lat: "qalamun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Kursi", "Meja", "Pena / Pulpen", "Papan tulis"], ans: 2, note: "قَلَمٌ (qalamun) artinya pena atau pulpen." },
+        { ar: "بَيْتٌ", lat: "baytun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Rumah", "Kebun", "Jalan", "Kota"], ans: 0, note: "بَيْتٌ (baytun) artinya rumah." },
+        { ar: "مَكْتَبٌ", lat: "maktabun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Meja / Kantor", "Lemari", "Cermin", "Karpet"], ans: 0, note: "مَكْتَبٌ (maktabun) artinya meja tulis atau kantor." },
+        { ar: "كُرْسِيٌّ", lat: "kursiyyun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Kursi", "Bantal", "Selimut", "Lampu"], ans: 0, note: "كُرْسِيٌّ (kursiyyun) artinya kursi." },
+        { ar: "نَافِذَةٌ", lat: "nāfidzatun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Pintu", "Jendela", "Dinding", "Tangga"], ans: 1, note: "نَافِذَةٌ (nāfidzatun) artinya jendela." },
+        { ar: "سَبُّورَةٌ", lat: "sabbūratun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Papan tulis", "Penghapus", "Kapur", "Buku catatan"], ans: 0, note: "سَبُّورَةٌ (sabbūratun) artinya papan tulis." },
+        { ar: "حَقِيبَةٌ", lat: "ḥaqībatun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Sepatu", "Topi", "Tas", "Baju"], ans: 2, note: "حَقِيبَةٌ (ḥaqībatun) artinya tas." },
+        { ar: "شَمْسٌ", lat: "syamsun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Bulan", "Bintang", "Matahari", "Awan"], ans: 2, note: "شَمْسٌ (syamsun) artinya matahari." },
+        { ar: "قَمَرٌ", lat: "qamarun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Bulan", "Langit", "Hujan", "Gunung"], ans: 0, note: "قَمَرٌ (qamarun) artinya bulan." },
+        { ar: "طَعَامٌ", lat: "ṭa'āmun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Minuman", "Makanan", "Buah", "Sayur"], ans: 1, note: "طَعَامٌ (ṭa'āmun) artinya makanan." },
+        { ar: "خُبْزٌ", lat: "khubzun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Nasi", "Roti", "Daging", "Susu"], ans: 1, note: "خُبْزٌ (khubzun) artinya roti." },
+        { ar: "لَبَنٌ", lat: "labanun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Susu", "Teh", "Kopi", "Jus"], ans: 0, note: "لَبَنٌ (labanun) artinya susu." },
+        { ar: "طَبِيبٌ", lat: "ṭabībun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Guru", "Dokter", "Petani", "Pedagang"], ans: 1, note: "طَبِيبٌ (ṭabībun) artinya dokter." },
+        { ar: "مُدَرِّسٌ", lat: "mudarrisun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Siswa", "Pegawai", "Guru / Pengajar", "Sopir"], ans: 2, note: "مُدَرِّسٌ (mudarrisun) artinya guru atau pengajar." },
+        { ar: "سُوقٌ", lat: "sūqun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Pasar", "Taman", "Sungai", "Laut"], ans: 0, note: "سُوقٌ (sūqun) artinya pasar." },
+        { ar: "يَوْمٌ", lat: "yawmun", ask: "Apa arti mufradat berikut ke dalam bahasa Indonesia?", opts: ["Jam", "Hari", "Minggu", "Tahun"], ans: 1, note: "يَوْمٌ (yawmun) artinya hari." }
+      ],
+
+      muhadatsah: [
+        { ar: "السَّلَامُ عَلَيْكُمْ", lat: "as-salāmu 'alaykum", ask: "Apa arti ungkapan salam tersebut dalam bahasa Indonesia?", opts: ["Semoga keselamatan terlimpah atas kalian", "Sampai jumpa besok", "Terima kasih banyak", "Maafkan saya"], ans: 0, note: "السَّلَامُ عَلَيْكُمْ berarti semoga keselamatan terlimpah atas kalian." },
+        { ar: "صَبَاحُ الْخَيْرِ", lat: "ṣabāḥul khayr", ask: "Ungkapan tersebut digunakan untuk menyapa pada waktu...", opts: ["Pagi hari", "Tengah malam", "Saat berpamitan", "Saat berterima kasih"], ans: 0, note: "صَبَاحُ الْخَيْرِ adalah sapaan selamat pagi." },
+        { ar: "مَسَاءُ الْخَيْرِ", lat: "masā'ul khayr", ask: "Apa arti ungkapan 'مَسَاءُ الْخَيْرِ'?", opts: ["Selamat pagi", "Selamat sore / petang", "Selamat jalan", "Apa kabar"], ans: 1, note: "مَسَاءُ الْخَيْرِ berarti selamat sore atau petang." },
+        { ar: "كَيْفَ حَالُكَ؟", lat: "kayfa ḥāluk?", ask: "Pertanyaan 'كَيْفَ حَالُكَ؟' menanyakan tentang...", opts: ["Kabar atau keadaan", "Alamat rumah", "Nama lengkap", "Jam sekarang"], ans: 0, note: "كَيْفَ حَالُكَ؟ berarti bagaimana kabarmu?" },
+        { ar: "مَا اسْمُكَ؟", lat: "mā ismuk?", ask: "Apa makna pertanyaan 'مَا اسْمُكَ؟'?", opts: ["Siapa namamu?", "Dari mana asalmu?", "Berapa usiamu?", "Apa pekerjaanmu?"], ans: 0, note: "مَا اسْمُكَ؟ digunakan untuk menanyakan nama (kepada laki-laki)." },
+        { ar: "شُكْرًا جَزِيلًا", lat: "syukran jazīlan", ask: "Apa arti ungkapan 'شُكْرًا جَزِيلًا'?", opts: ["Sama-sama", "Terima kasih banyak", "Permisi dulu", "Semoga lekas sembuh"], ans: 1, note: "شُكْرًا جَزِيلًا berarti terima kasih banyak." },
+        { ar: "عَفْوًا", lat: "'afwan", ask: "Dalam percakapan, 'عَفْوًا' sering diucapkan untuk membalas...", opts: ["Ucapan terima kasih", "Pertanyaan jam", "Salam pembuka", "Ajakan makan"], ans: 0, note: "عَفْوًا biasa dipakai sebagai balasan dari terima kasih atau permohonan maaf." },
+        { ar: "إِلَى اللِّقَاءِ", lat: "ilal liqā'", ask: "Apa arti ungkapan 'إِلَى اللِّقَاءِ'?", opts: ["Sampai jumpa", "Selamat datang", "Alhamdulillah", "Silakan masuk"], ans: 0, note: "إِلَى اللِّقَاءِ berarti sampai jumpa." },
+        { ar: "مِنْ أَيْنَ أَنْتَ؟", lat: "min ayna anta?", ask: "Pertanyaan 'مِنْ أَيْنَ أَنْتَ؟' menanyakan...", opts: ["Asal tempat / daerah", "Hobi sehari-hari", "Nama ayah", "Nomor telepon"], ans: 0, note: "مِنْ أَيْنَ أَنْتَ؟ berarti dari mana kamu berasal?" },
+        { ar: "أَنَا مِنْ إِنْدُونِيسِيَا", lat: "anā min indūnīsiyā", ask: "Apa arti kalimat tersebut?", opts: ["Saya dari Indonesia", "Saya tinggal di Mesir", "Saya siswa baru", "Saya suka bahasa Arab"], ans: 0, note: "أَنَا مِنْ إِنْدُونِيسِيَا berarti saya berasal dari Indonesia." },
+        { ar: "أَهْلًا وَسَهْلًا", lat: "ahlan wa sahlan", ask: "Apa arti ungkapan 'أَهْلًا وَسَهْلًا'?", opts: ["Selamat datang", "Maafkan aku", "Cepat sembuh", "Hati-hati di jalan"], ans: 0, note: "أَهْلًا وَسَهْلًا adalah ungkapan selamat datang." },
+        { ar: "لَا أَفْهَمُ", lat: "lā afhamu", ask: "Apa arti kalimat 'لَا أَفْهَمُ'?", opts: ["Saya tidak paham", "Saya sudah selesai", "Saya sangat senang", "Saya mau pergi"], ans: 0, note: "لَا أَفْهَمُ berarti saya tidak paham." },
+        { ar: "أَعِدْ مِنْ فَضْلِكَ", lat: "a'id min faḍlik", ask: "Apa makna ungkapan tersebut saat belajar?", opts: ["Tolong ulangi", "Tolong tutup buku", "Tolong duduk", "Tolong keluar"], ans: 0, note: "أَعِدْ مِنْ فَضْلِكَ berarti tolong ulangi." },
+        { ar: "كَمِ السَّاعَةُ؟", lat: "kamis sā'ah?", ask: "Pertanyaan 'كَمِ السَّاعَةُ؟' menanyakan...", opts: ["Pukul berapa / jam berapa", "Harga barang", "Jumlah siswa", "Hari apa ini"], ans: 0, note: "كَمِ السَّاعَةُ؟ dipakai untuk menanyakan jam berapa sekarang." },
+        { ar: "بِكَمْ هَذَا؟", lat: "bikam hādzā?", ask: "Dalam jual beli, 'بِكَمْ هَذَا؟' berarti...", opts: ["Berapa harga ini?", "Di mana tokonya?", "Kapan dibuka?", "Boleh ditukar?"], ans: 0, note: "بِكَمْ هَذَا؟ digunakan untuk menanyakan harga." },
+        { ar: "تَفَضَّلْ", lat: "tafaḍḍal", ask: "Apa arti kata 'تَفَضَّلْ' saat mempersilakan seseorang?", opts: ["Silakan", "Dilarang", "Terlambat", "Selesai"], ans: 0, note: "تَفَضَّلْ berarti silakan (masuk, duduk, atau mengambil)." },
+        { ar: "أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّهِ", lat: "anā bikhayrin walḥamdulillāh", ask: "Apa arti kalimat tersebut?", opts: ["Saya baik-baik saja, segala puji bagi Allah", "Saya sedang sakit kepala", "Saya baru tiba", "Saya lupa membawa buku"], ans: 0, note: "Kalimat ini menjawab kabar bahwa kondisi dalam keadaan baik." },
+        { ar: "مَاذَا تَفْعَلُ؟", lat: "mādzā taf'alu?", ask: "Pertanyaan 'مَاذَا تَفْعَلُ؟' berarti...", opts: ["Apa yang sedang kamu lakukan?", "Ke mana kamu pergi?", "Siapa temanmu?", "Kapan kamu pulang?"], ans: 0, note: "مَاذَا تَفْعَلُ؟ menanyakan aktivitas yang sedang dilakukan." },
+        { ar: "نَعَمْ، فَهِمْتُ", lat: "na'am, fahimtu", ask: "Apa arti jawaban 'نَعَمْ، فَهِمْتُ'?", opts: ["Ya, saya sudah paham", "Tidak, saya belum siap", "Maaf, saya salah", "Besok saja"], ans: 0, note: "نَعَمْ، فَهِمْتُ berarti ya, saya sudah mengerti/paham." },
+        { ar: "حَظًّا سَعِيدًا", lat: "ḥaẓẓan sa'īdan", ask: "Apa arti ungkapan 'حَظًّا سَعِيدًا'?", opts: ["Semoga sukses / semoga beruntung", "Selamat tidur", "Terima kasih kembali", "Mohon maaf lahir batin"], ans: 0, note: "حَظًّا سَعِيدًا berarti semoga sukses atau beruntung." }
+      ],
+
+      qawaid: [
+        { ar: "هَذَا كِتَابٌ", lat: "hādzā kitābun", ask: "Mengapa memakai 'هَذَا' (bukan 'هَذِهِ') pada kalimat tersebut?", opts: ["Karena 'كِتَابٌ' termasuk isim mudzakkar (laki-laki)", "Karena 'كِتَابٌ' bentuk jamak", "Karena didahului huruf jar", "Karena berbentuk fi'il"], ans: 0, note: "هَذَا dipakai untuk isim mudzakkar mufrad seperti كِتَابٌ." },
+        { ar: "هَذِهِ مَدْرَسَةٌ", lat: "hādzihi madrasatun", ask: "Mengapa memakai 'هَذِهِ' pada 'مَدْرَسَةٌ'?", opts: ["Karena 'مَدْرَسَةٌ' termasuk isim muannats (perempuan)", "Karena artinya banyak", "Karena termasuk fi'il amar", "Karena majrur"], ans: 0, note: "هَذِهِ dipakai untuk isim muannats mufrad seperti مَدْرَسَةٌ." },
+        { ar: "أَنَا طَالِبٌ", lat: "anā ṭālibun", ask: "Kata 'أَنَا' (anā) termasuk dhamir munfashil yang artinya...", opts: ["Saya", "Dia (laki-laki)", "Kamu (laki-laki)", "Mereka"], ans: 0, note: "أَنَا adalah kata ganti orang pertama tunggal (saya)." },
+        { ar: "هُوَ مُعَلِّمٌ", lat: "huwa mu'allimun", ask: "Kata 'هُوَ' (huwa) merupakan dhamir untuk...", opts: ["Dia laki-laki (mufrad mudzakkar)", "Dia perempuan", "Kami", "Kalian"], ans: 0, note: "هُوَ adalah dhamir tunggal untuk laki-laki." },
+        { ar: "هِيَ طَالِبَةٌ", lat: "hiya ṭālibatun", ask: "Kata 'هِيَ' (hiya) merupakan dhamir untuk...", opts: ["Dia perempuan (mufrad muannats)", "Dia laki-laki", "Saya", "Mereka laki-laki"], ans: 0, note: "هِيَ adalah dhamir tunggal untuk perempuan." },
+        { ar: "الْكِتَابُ عَلَى الْمَكْتَبِ", lat: "al-kitābu 'alal maktabi", ask: "Kata 'عَلَى' dalam kalimat tersebut berfungsi sebagai...", opts: ["Huruf jar", "Mubtada", "Khabar", "Dhamir"], ans: 0, note: "عَلَى adalah huruf jar yang membuat isim setelahnya majrur (الْمَكْتَبِ)." },
+        { ar: "الْبَيْتُ كَبِيرٌ", lat: "al-baytu kabīrun", ask: "Pada jumlah ismiyyah 'الْبَيْتُ كَبِيرٌ', kata 'الْبَيْتُ' berkedudukan sebagai...", opts: ["Mubtada", "Khabar", "Huruf jar", "Fi'il"], ans: 0, note: "الْبَيْتُ berada di awal kalimat nominal sehingga menjadi mubtada." },
+        { ar: "الْبَيْتُ كَبِيرٌ", lat: "al-baytu kabīrun", ask: "Pada kalimat 'الْبَيْتُ كَبِيرٌ', kata 'كَبِيرٌ' berkedudukan sebagai...", opts: ["Khabar", "Mubtada", "Isim isyarah", "Huruf nida"], ans: 0, note: "كَبِيرٌ melengkapi makna mubtada sehingga menjadi khabar." },
+        { ar: "أَنْتَ وَلَدٌ", lat: "anta waladun", ask: "Kata 'أَنْتَ' (anta) digunakan untuk menyapa...", opts: ["Kamu laki-laki", "Kamu perempuan", "Saya", "Dia perempuan"], ans: 0, note: "أَنْتَ adalah dhamir mukhathab (kamu) untuk laki-laki." },
+        { ar: "أَنْتِ بِنْتٌ", lat: "anti bintun", ask: "Kata 'أَنْتِ' (anti) digunakan untuk menyapa...", opts: ["Kamu perempuan", "Kamu laki-laki", "Kami", "Dia laki-laki"], ans: 0, note: "أَنْتِ adalah dhamir mukhathabah (kamu) untuk perempuan." },
+        { ar: "نَحْنُ مُسْلِمُونَ", lat: "naḥnu muslimūna", ask: "Kata 'نَحْنُ' (naḥnu) memiliki arti...", opts: ["Kami / Kita", "Mereka", "Kamu sekalian", "Dia"], ans: 0, note: "نَحْنُ adalah dhamir jamak untuk pembicara (kami/kita)." },
+        { ar: "ذَلِكَ بَيْتٌ", lat: "dzālika baytun", ask: "Kata 'ذَلِكَ' (dzālika) digunakan untuk menunjuk...", opts: ["Isim mudzakkar (jarak jauh)", "Isim muannats", "Jamak taksir", "Fi'il madhi"], ans: 0, note: "ذَلِكَ adalah isim isyarah jarak jauh untuk mudzakkar." },
+        { ar: "تِلْكَ شَجَرَةٌ", lat: "tilka syajaratun", ask: "Kata 'تِلْكَ' (tilka) digunakan untuk menunjuk...", opts: ["Isim muannats (jarak jauh)", "Isim mudzakkar", "Mutsanna", "Huruf jar"], ans: 0, note: "تِلْكَ adalah isim isyarah jarak jauh untuk muannats." },
+        { ar: "فِي الْفَصْلِ", lat: "fil faṣli", ask: "Mengapa kata 'الْفَصْلِ' berharakat kasrah di akhir?", opts: ["Karena didahului huruf jar 'فِي'", "Karena menjadi mubtada", "Karena menjadi fa'il", "Karena berbentuk fi'il"], ans: 0, note: "Huruf jar 'فِي' membuat isim setelahnya majrur dengan tanda kasrah." },
+        { ar: "إِلَى الْمَدْرَسَةِ", lat: "ilal madrasati", ask: "Kata 'إِلَى' termasuk jenis kata...", opts: ["Huruf jar", "Isim isyarah", "Dhamir", "Khabar"], ans: 0, note: "إِلَى (ke/kepada) adalah salah satu huruf jar." },
+        { ar: "مِنَ الْبَيْتِ", lat: "minal bayti", ask: "Kata 'مِنْ' pada frasa tersebut berarti...", opts: ["Dari", "Di atas", "Di dalam", "Bersama"], ans: 0, note: "مِنْ adalah huruf jar yang berarti dari." },
+        { ar: "قَلَمٌ جَدِيدٌ", lat: "qalamun jadīdun", ask: "Kata 'جَدِيدٌ' mengikuti 'قَلَمٌ' dalam hal...", opts: ["Mudzakkar dan mufrad", "Jamak dan muannats", "Huruf jar", "Dhamir"], ans: 0, note: "Kata sifat (na'at) mengikuti kata yang disifati (man'ut) dari sisi jenis dan jumlah." },
+        { ar: "مِسْطَرَةٌ طَوِيلَةٌ", lat: "misṭaratun ṭawīlatun", ask: "Mengapa 'طَوِيلَةٌ' memakai ta marbuthah (ة)?", opts: ["Karena mengikuti 'مِسْطَرَةٌ' yang muannats", "Karena berbentuk jamak", "Karena didahului huruf jar", "Karena berbentuk fi'il"], ans: 0, note: "Karena 'مِسْطَرَةٌ' muannats, sifatnya juga berbentuk muannats ('طَوِيلَةٌ')." },
+        { ar: "هَذَا قَلَمِي", lat: "hādzā qalamī", ask: "Tambahan 'ـي' di akhir 'قَلَمِي' menunjukkan kepemilikan...", opts: ["Milik saya", "Milik kamu", "Milik dia", "Milik kami"], ans: 0, note: "Dhamir muttashil 'ـي' di akhir isim menunjukkan kepemilikan 'saya' (penaku)." },
+        { ar: "كِتَابُكَ جَمِيلٌ", lat: "kitābuka jamīlun", ask: "Akhiran 'ـكَ' pada 'كِتَابُكَ' menunjukkan kepemilikan...", opts: ["Milik kamu (laki-laki)", "Milik saya", "Milik dia perempuan", "Milik kami"], ans: 0, note: "Dhamir muttashil 'ـكَ' menunjukkan kepemilikan 'kamu (laki-laki)' (bukumu)." }
+      ]
+    };
+
+    let selectedCount = 20;
+    let currentCategory = "mufradat";
+    let sessionQuestions = [];
+    let currentIdx = 0;
+    let correctCount = 0;
+    let totalScore = 0;
+    let streak = 0;
+    let answered = false;
+
+    document.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".count-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCount = parseInt(btn.dataset.count, 10);
+      });
+    });
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startCategory(catKey) {
+      currentCategory = catKey;
+      const pool = QUESTION_BANK[catKey] || [];
+      sessionQuestions = shuffleArray(pool).slice(0, Math.min(selectedCount, pool.length));
+      currentIdx = 0;
+      correctCount = 0;
+      answered = false;
+
+      document.getElementById("menuView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = sessionQuestions[currentIdx];
+      const total = sessionQuestions.length;
+
+      const labelMap = {
+        mufradat: "Mufradat (Kosakata)",
+        muhadatsah: "Muhadatsah (Percakapan)",
+        qawaid: "Qawaid Dasar"
+      };
+
+      document.getElementById("categoryName").textContent = labelMap[currentCategory] || "Kuis";
+      document.getElementById("questionCounter").textContent = `Soal ${currentIdx + 1} / ${total}`;
+      document.getElementById("progressBar").style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      document.getElementById("questionInstruction").textContent = q.ask;
+      document.getElementById("arabicText").textContent = q.ar;
+      document.getElementById("latinText").textContent = q.lat ? `(${q.lat})` : "";
+
+      const optsContainer = document.getElementById("optionsContainer");
+      optsContainer.innerHTML = "";
+
+      q.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => selectOption(idx, btn));
+        optsContainer.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box hidden";
+      fb.textContent = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = currentIdx === total - 1 ? "Lihat Hasil & Penilaian" : "Soal Berikutnya";
+    }
+
+    function selectOption(chosenIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+
+      const q = sessionQuestions[currentIdx];
+      const allBtns = document.querySelectorAll(".opt-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.remove("hidden");
+
+      if (chosenIdx === q.ans) {
+        btnEl.classList.add("correct");
+        correctCount += 1;
+        streak += 1;
+        const gained = 10 + Math.min(streak * 2, 10);
+        totalScore += gained;
+
+        fb.className = "feedback-box ok";
+        fb.innerHTML = `<strong>Benar! (+${gained} poin)</strong><br>${q.note}`;
+      } else {
+        btnEl.classList.add("wrong");
+        allBtns[q.ans].classList.add("correct");
+        streak = 0;
+
+        fb.className = "feedback-box err";
+        fb.innerHTML = `<strong>Kurang tepat.</strong> Jawaban benar: <strong>${q.opts[q.ans]}</strong>.<br>${q.note}`;
+      }
+
+      updateHeaderStats();
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIdx < sessionQuestions.length - 1) {
+        currentIdx += 1;
+        renderQuestion();
+      } else {
+        showCategoryResultPopup();
+      }
+    }
+
+    function getEvaluation(percent) {
+      if (percent >= 90) {
+        return {
+          badge: "مُمْتَاز • SANGAT MEMUASKAN (A)",
+          desc: "Luar biasa! Pemahamanmu pada kategori ini sangat kuat dan akurat."
+        };
+      }
+      if (percent >= 75) {
+        return {
+          badge: "جَيِّدٌ جِدًّا • BAIK SEKALI (B+)",
+          desc: "Bagus sekali! Sedikit latihan lagi untuk mencapai hasil maksimal."
+        };
+      }
+      if (percent >= 60) {
+        return {
+          badge: "جَيِّدٌ • CUKUP BAIK (B)",
+          desc: "Sudah cukup baik. Coba ulangi agar kosakata dan kaidahnya makin melekat."
+        };
+      }
+      return {
+        badge: "يَحْتَاجُ تَدْرِيبًا • PERLU LATIHAN",
+        desc: "Jangan khawatir, ulangi sesi ini sambil membaca catatan penjelasan di tiap soal."
+      };
+    }
+
+    function showCategoryResultPopup() {
+      const total = sessionQuestions.length;
+      const percent = Math.round((correctCount / total) * 100);
+      const evalData = getEvaluation(percent);
+
+      const labelMap = {
+        mufradat: "Mufradat",
+        muhadatsah: "Muhadatsah",
+        qawaid: "Qawaid Dasar"
+      };
+
+      document.getElementById("gradeBadge").textContent = evalData.badge;
+      document.getElementById("resultTitle").textContent = `Selesai: ${labelMap[currentCategory]}`;
+      document.getElementById("resultScore").textContent = `${correctCount} / ${total} Benar (${percent}%)`;
+      document.getElementById("resultDesc").textContent = evalData.desc;
+      document.getElementById("resultDetail").textContent = `Total Skor Saat Ini: ${totalScore} poin`;
+
+      document.getElementById("resultModal").classList.add("show");
+    }
+
+    function restartCurrentCategory() {
+      document.getElementById("resultModal").classList.remove("show");
+      startCategory(currentCategory);
+    }
+
+    function backToMenuFromModal() {
+      document.getElementById("resultModal").classList.remove("show");
+      backToMenu();
+    }
+
+    function backToMenu() {
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("menuView").classList.remove("hidden");
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("totalScore").textContent = totalScore;
+      document.getElementById("streakCount").textContent = streak;
+    }
+  </script>
+</body>
+</html>
